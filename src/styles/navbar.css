@@ -1,0 +1,91 @@
+.navbar {
+  position: fixed;
+  width: 100%;
+  top: 0;
+  left: 0;
+  background-color: #0b0b0b;
+  display: flex;
+  justify-content: center;
+  z-index: 1000;
+
+  /* ✅ MADE THIN */
+  padding: 10px 8%;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.3);
+}
+
+.navbar-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+}
+
+/* ✅ SMALLER LOGO */
+.logo {
+  height: 36px;
+}
+
+.nav-links {
+  display: flex;
+  gap: 20px;   /* ✅ REDUCED GAP */
+}
+
+.nav-links li a {
+  font-weight: 500;
+  font-size: 14px;   /* ✅ SMALLER TEXT */
+  transition: 0.3s;
+}
+
+.nav-links li a:hover {
+  color: #ff512f;
+}
+
+/* ✅ THIN HAMBURGER */
+.hamburger {
+  display: none;
+  flex-direction: column;
+  gap: 4px;
+  cursor: pointer;
+}
+
+.hamburger span {
+  width: 22px;
+  height: 2px;
+  background-color: #fff;
+  border-radius: 3px;
+  transition: 0.3s;
+}
+
+.hamburger.active span:nth-child(1) {
+  transform: rotate(45deg) translate(4px, 4px);
+}
+
+.hamburger.active span:nth-child(2) {
+  opacity: 0;
+}
+
+.hamburger.active span:nth-child(3) {
+  transform: rotate(-45deg) translate(4px, -4px);
+}
+
+@media screen and (max-width: 768px) {
+  .nav-links {
+    position: fixed;
+    top: 60px;   /* ✅ REDUCED FROM 80px */
+    right: -100%;
+    flex-direction: column;
+    background-color: #0b0b0b;
+    width: 65%;
+    height: 100vh;
+    padding-top: 30px;
+    transition: 0.3s;
+  }
+
+  .nav-links.open {
+    right: 0;
+  }
+
+  .hamburger {
+    display: flex;
+  }
+}
